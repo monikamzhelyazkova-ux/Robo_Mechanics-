@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Механика на мобилните роботи - Пълен наръчник за проектиране</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX for formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            scroll-behavior: smooth;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 6px solid #0284c7;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            text-align: center;
+            font-size: 1.4rem;
+            transition: transform 0.2s;
+        }
+
+        .formula-box:hover {
+            transform: translateY(-2px);
+        }
+
+        .chapter-content { animation: fadeIn 0.4s ease-out; }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        .sidebar-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-item.active { 
+            background: #0284c7; 
+            color: white; 
+            box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.3);
+            transform: translateX(10px);
+        }
+
+        .step-card {
+            border-left: 4px solid #e2e8f0;
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .step-number {
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            background: #0284c7;
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .info-card {
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .highlight-blue { color: #0284c7; font-weight: 700; }
+        
+        /* Стилизиране на KaTeX дисплея */
+        .katex-display { margin: 0.5em 0 !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <div class="min-h-screen flex flex-col md:flex-row">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-80 bg-white border-r border-slate-200 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col">
+            <div class="p-8 border-b border-slate-100 bg-white sticky top-0">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="bg-blue-600 p-2 rounded-lg text-white">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h2 class="font-extrabold text-xl text-slate-800 tracking-tight">Роботикс Проект</h2>
+                </div>
+                <p class="text-[10px] text-slate-400 font-bold tracking-[0.2em] uppercase">Наръчник за ученически проекти</p>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="nav-menu">
+                <!-- Navigation items injected by JS -->
+            </nav>
+
+            <div class="p-6 border-t border-slate-100 text-center">
+                <p class="text-xs text-slate-400">© 2024 Механика на Роботи</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 md:ml-80 flex flex-col">
+            <!-- Mobile Header -->
+            <header class="md:hidden flex items-center justify-between p-6 bg-white border-b sticky top-0 z-40 shadow-sm">
+                <div class="flex items-center gap-2">
+                    <div class="bg-blue-600 p-1.5 rounded text-white scale-75">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h2 class="font-bold text-slate-800">Механика</h2>
+                </div>
+                <button onclick="toggleSidebar()" class="p-2.5 bg-slate-100 text-slate-600 rounded-xl">
+                    <i data-lucide="menu"></i>
+                </button>
+            </header>
+
+            <main class="w-full max-w-5xl mx-auto px-4 py-8 md:px-12 md:py-16">
+                <!-- Header Indicator -->
+                <div class="mb-8 flex items-center gap-2 text-blue-600 font-bold text-sm uppercase tracking-widest">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span id="header-label">Въведение</span>
+                </div>
+
+                <!-- Main Content Area -->
+                <div id="content-area" class="bg-white rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 p-8 md:p-16 min-h-[65vh]">
+                    <!-- Injected Content -->
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="mt-12 flex flex-col sm:flex-row justify-between items-center gap-6 bg-white p-4 rounded-3xl shadow-xl border border-slate-100">
+                    <button id="prev-btn" onclick="navigate(-1)" class="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 text-slate-600 font-bold hover:bg-slate-50 rounded-2xl transition-all disabled:opacity-20 group">
+                        <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i> Предишна
+                    </button>
+                    
+                    <div id="page-indicator" class="text-xs font-extrabold text-slate-300 uppercase tracking-[0.3em]"></div>
+                    
+                    <button id="next-btn" onclick="navigate(1)" class="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 bg-blue-600 text-white font-bold hover:bg-blue-700 rounded-2xl shadow-lg shadow-blue-100 transition-all active:scale-95 group">
+                        Следваща <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const chapters = [
+            { id: 'intro', title: 'Въведение', icon: 'home' },
+            { id: 'methodology', title: 'Методика на проекта', icon: 'layout' },
+            { id: 'mass-force', title: 'Маса и Сила', icon: 'zap' },
+            { id: 'torque-gears', title: 'Момент и Предавки', icon: 'settings' },
+            { id: 'wheels-selection', title: 'Колела и Проходимост', icon: 'circle' },
+            { id: 'stability-calc', title: 'Изчисления за Стабилност', icon: 'alert-triangle' },
+            { id: 'power-battery', title: 'Енергия и Батерии', icon: 'battery-charging' },
+            { id: 'practical-full', title: 'Примерен Пълен Проект', icon: 'clipboard-check' },
+            { id: 'iterative', title: 'Тестване и Грешки', icon: 'refresh-cw' },
+            { id: 'quiz', title: 'Финален Тест', icon: 'check-square' }
+        ];
+
+        let currentChapterIndex = 0;
+
+        const contentData = {
+            intro: `
+                <div class="space-y-8 chapter-content">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">Проектиране на мобилен робот</h1>
+                    <p class="text-xl text-slate-500 font-medium italic">Пълно ръководство за ученици и млади инженери</p>
+                    
+                    <div class="bg-blue-600 p-8 rounded-3xl text-white shadow-xl">
+                        <h3 class="text-2xl font-bold mb-4">Как да започнем?</h3>
+                        <p class="leading-relaxed opacity-90">
+                            Всеки успешен роботизиран проект започва не с програмиране, а с <strong>лист хартия и изчисления</strong>. Това ръководство ще ви преведе през физичните закони, които определят дали вашият прототип ще може да се движи, да носи товар и колко дълго ще издържи батерията му.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="info-card border-blue-100">
+                            <h5 class="font-bold text-blue-600 mb-2">Избор на хардуер</h5>
+                            <p class="text-sm text-slate-600 leading-relaxed">Научете как да избирате мотори и колела, базирани на факти, а не на предположения.</p>
+                        </div>
+                        <div class="info-card border-blue-100">
+                            <h5 class="font-bold text-blue-600 mb-2">Енергийна ефективност</h5>
+                            <p class="text-sm text-slate-600 leading-relaxed">Изчислете капацитета на батерията спрямо консумацията на робота.</p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            methodology: `
+                <div class="space-y-8 chapter-content">
+                    <h2 class="text-3xl font-bold text-slate-900">Методика: 5 стъпки до работещ прототип</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h4 class="font-bold text-slate-800">Дефиниране на мисията</h4>
+                            <p class="text-slate-600 text-sm">Какъв товар ще носи? По какъв терен ще се движи (килим, гладък под, трева)?</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h4 class="font-bold text-slate-800">Изчисляване на масата</h4>
+                            <p class="text-slate-600 text-sm">Сумирайте теглото на всички компоненти (шаси, батерия, мотори, електроника) + 30% запас.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h4 class="font-bold text-slate-800">Изчисляване на Момент (Torque)</h4>
+                            <p class="text-slate-600 text-sm">Определете нужния момент на моторите спрямо радиуса на избраните колела.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <h4 class="font-bold text-slate-800">Електрическа схема</h4>
+                            <p class="text-slate-600 text-sm">Изчислете общата консумация на ток и изберете подходящ драйвер и батерия.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">5</div>
+                            <h4 class="font-bold text-slate-800">CAD модел и Сглобяване</h4>
+                            <p class="text-slate-600 text-sm">Начертайте дизайна, за да сте сигурни, че центърът на тежестта ще е ниско.</p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'mass-force': `
+                <div class="space-y-8 chapter-content">
+                    <h2 class="text-3xl font-bold text-slate-900">Изчисление на Маса и Сила</h2>
+                    <p class="text-slate-600 leading-relaxed">Първата задача е да разберем колко тежък ще бъде роботът и колко сила ни трябва, за да преодолеем триенето.</p>
+                    
+                    <div class="formula-box">
+                        <p class="text-sm text-slate-400 uppercase mb-2">Сила на тежестта ($F_g$)</p>
+                        $$F_g = m \\cdot g$$
+                        <p class="text-xs text-slate-500 mt-2">където $m$ е масата в kg, а $g \\approx 9.81 \\text{ m/s}^2$</p>
+                    </div>
+
+                    <div class="bg-slate-100 p-6 rounded-2xl">
+                        <h4 class="font-bold mb-4">Сила на триене ($F_{fr}$):</h4>
+                        <p class="text-sm text-slate-600 mb-4">Това е силата, която пречи на робота да тръгне. Тя зависи от повърхността:</p>
+                        <div class="text-center text-xl font-bold p-4 bg-white rounded-xl shadow-inner italic">
+                            $$F_{fr} = \\mu \\cdot F_g$$
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-4 text-xs">
+                            <div class="p-3 bg-white rounded-lg"><strong>Гума на бетон:</strong> $\\mu \\approx 0.3 - 0.5$</div>
+                            <div class="p-3 bg-white rounded-lg"><strong>Пластмаса на килим:</strong> $\\mu \\approx 0.2$</div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-amber-50 border-l-4 border-amber-400">
+                        <p class="text-sm text-amber-800"><strong>Съвет за проекта:</strong> Винаги планирайте моторите да могат да генерират поне 2 пъти по-голяма сила от изчисленото триене.</p>
+                    </div>
+                </div>
+            `,
+            'torque-gears': `
+                <div class="space-y-8 chapter-content">
+                    <h2 class="text-3xl font-bold text-slate-900">Въртящ момент и Предавки</h2>
+                    <p class="text-slate-600 leading-relaxed">Моторите в роботиката почти винаги се използват с <strong>редуктори (gears)</strong>, за да се увеличи моментът за сметка на скоростта.</p>
+                    
+                    <div class="formula-box">
+                        <p class="text-sm text-slate-400 uppercase mb-2">Въртящ момент ($M$)</p>
+                        $$M = F \\cdot r$$
+                        <p class="text-xs text-slate-500 mt-2">$r$ е радиусът на колелото в метри. По-голямо колело = нужда от повече момент.</p>
+                    </div>
+
+                    <div class="bg-indigo-900 text-white p-8 rounded-3xl">
+                        <h4 class="text-lg font-bold mb-4">Предавателно число ($G$):</h4>
+                        <p class="text-sm opacity-80 leading-relaxed mb-6">Ако моторът ви е твърде слаб, добавяте зъбни предавки:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
+                            <div class="p-4 bg-white/10 rounded-xl">
+                                <p class="text-xs opacity-60 uppercase mb-2">Нов Момент</p>
+                                <p class="text-xl font-bold">$$M_{out} = M_{motor} \\cdot G$$</p>
+                            </div>
+                            <div class="p-4 bg-white/10 rounded-xl">
+                                <p class="text-xs opacity-60 uppercase mb-2">Нова Скорост</p>
+                                <p class="text-xl font-bold">$$\\omega_{out} = \\frac{\\omega_{motor}}{G}$$</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'wheels-selection': `
+                <div class="space-y-8 chapter-content">
+                    <h2 class="text-3xl font-bold text-slate-900">Избор на колела и Проходимост</h2>
+                    <p class="text-slate-600 leading-relaxed">Изборът на диаметър на колелата определя колко високи препятствия може да преодолее роботът.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="info-card">
+                            <h4 class="font-bold text-blue-600 mb-3 flex items-center gap-2"><i data-lucide="layers"></i> Преминаване на праг</h4>
+                            <p class="text-sm text-slate-600">За да премине през препятствие с височина $h$, радиусът на колелото $r$ трябва да бъде:</p>
+                            <div class="mt-4 font-black text-center text-lg">$$r > h$$</div>
+                            <p class="text-[10px] text-slate-400 mt-2 italic italic">В идеалния случай $r \\approx 2h$.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4 class="font-bold text-blue-600 mb-3 flex items-center gap-2"><i data-lucide="gauge"></i> Скорост на робота</h4>
+                            <p class="text-sm text-slate-600">Линейната скорост $v$ (в m/s) зависи от оборотите на колелото ($RPM$):</p>
+                            <div class="mt-4 font-black text-center text-lg">$$v = \\frac{RPM \\cdot 2 \\cdot \\pi \\cdot r}{60}$$</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-3xl p-8 text-white relative overflow-hidden">
+                        <h4 class="font-bold mb-4">Инженерен компромис:</h4>
+                        <div class="flex items-center gap-8">
+                            <div class="flex-1 border-r border-white/10 pr-8">
+                                <p class="text-xs text-blue-400 font-bold uppercase mb-2">Голямо колело</p>
+                                <p class="text-sm opacity-80">Висока проходимост, висока скорост, но изисква мощен (скъп) мотор.</p>
+                            </div>
+                            <div class="flex-1 pl-4">
+                                <p class="text-xs text-green-400 font-bold uppercase mb-2">Малко колело</p>
+                                <p class="text-sm opacity-80">Лесен старт, нисък момент, но спира пред всеки малък праг.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'stability-calc': `
+                <div class="space-y-8 chapter-content">
+                    <h2 class="text-3xl font-bold text-slate-900">Изчисления за Стабилност</h2>
+                    <p class="text-slate-600 leading-relaxed">За да не се преобърне роботът при изкачване на рампа, трябва да изчислим <strong>критичния ъгъл</strong>.</p>
+                    
+                    <div class="formula-box">
+                        <p class="text-sm text-slate-400 uppercase mb-2">Максимален ъгъл на наклон ($\\alpha$)</p>
+                        $$\\tan(\\alpha_{max}) = \\frac{L}{H}$$
+                        <p class="text-xs text-slate-500 mt-2">където $L$ е хоризонталното разстояние до центъра, а $H$ е височината на COG.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-800 border-l-4 border-blue-600 pl-4">Практически правила за дизайн:</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                                <h5 class="font-bold text-blue-600 mb-2">Позиция на батерията</h5>
+                                <p class="text-sm text-slate-600 leading-relaxed">Батерията е най-тежкият компонент. Поставете я директно върху долната плоча на шасито.</p>
+                            </div>
+                            <div class="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                                <h5 class="font-bold text-blue-600 mb-2">Опорни точки</h5>
+                                <p class="text-sm text-slate-600 leading-relaxed">Използвайте "caster" (свободно) колело, за да осигурите три опорни точки за по-голяма площ.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'power-battery': `
+                <div class="space-y-8 chapter-content">
+                    <h2 class="text-3xl font-bold text-slate-900">Енергия и Батерии</h2>
+                    <p class="text-slate-600 leading-relaxed">Как да разберем колко време ще работи роботът ни преди да се изтощи батерията?</p>
+                    
+                    <div class="space-y-12">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h4 class="font-bold">Консумация на Мощност ($P$)</h4>
+                            <p class="text-sm text-slate-500 italic">Сумирайте консумацията на всички мотори:</p>
+                            <div class="mt-4 p-4 bg-slate-50 rounded-xl text-center">$$P = V \\cdot I$$</div>
+                            <p class="text-[10px] text-slate-400 mt-1 text-center">Ако два мотора консумират по 0.5A при 12V: $P = 12 \\cdot (0.5 + 0.5) = 12W$.</p>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h4 class="font-bold">Капацитет на батерията ($C$)</h4>
+                            <p class="text-sm text-slate-500 italic">Изразява се в Ampere-hours (Ah) или mAh:</p>
+                            <div class="mt-4 p-4 bg-slate-50 rounded-xl text-center font-bold">$$Time \\text{ (h)} = \\frac{Capacity \\text{ (Ah)}}{Current \\text{ (A)}}$$</div>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h4 class="font-bold">Ефективен капацитет</h4>
+                            <p class="text-sm text-slate-500">Никога не изтощавайте батерията до 0%. Винаги използвайте коефициент 0.8 за изчисленията.</p>
+                            <div class="mt-4 p-4 bg-blue-600 text-white rounded-xl text-center">
+                                $$Time_{real} = \\frac{C \\cdot 0.8}{I_{avg}}$$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'practical-full': `
+                <div class="space-y-8 chapter-content">
+                    <h2 class="text-3xl font-bold text-slate-900 border-b pb-2">Примерен Пълен Проект</h2>
+                    
+                    <div class="bg-slate-100 p-8 rounded-[2.5rem] border border-slate-200">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="bg-blue-600 text-white p-3 rounded-2xl"><i data-lucide="clipboard-list"></i></div>
+                            <div>
+                                <h3 class="font-bold text-xl">Спецификация на робот "Склад-1"</h3>
+                                <p class="text-xs text-slate-400">Пълен списък с проектни данни</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-8">
+                            <div class="step-card">
+                                <div class="step-number">A</div>
+                                <h5 class="font-bold text-slate-800">Маса: 10 кг</h5>
+                                <p class="text-sm text-slate-500 italic">Сили: $F_g = 100N$. Триене (на линолеум $\\mu=0.3$): $30N$.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">B</div>
+                                <h5 class="font-bold text-slate-800">Колела: Радиус 5 см (0.05м)</h5>
+                                <p class="text-sm text-slate-500 italic">Нужен момент: $M = 30N \\cdot 0.05m = 1.5 Nm$.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">C</div>
+                                <h5 class="font-bold text-slate-800">Избор на мотор: DC 12V</h5>
+                                <p class="text-sm text-slate-500 italic">Моторът ни има 0.5 Nm момент. Нуждаем се от редуктор $1:3$ или по-голям ($G=3$).</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">D</div>
+                                <h5 class="font-bold text-slate-800">Батерия: LiPo 12V 2000mAh</h5>
+                                <p class="text-sm text-slate-500 italic">Ако моторите дърпат общо 1A: Време $= (2Ah \\cdot 0.8) / 1A = 1.6 \\text{ часа}$.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-2xl border-2 border-green-200">
+                        <h4 class="font-bold text-green-800">Резултат:</h4>
+                        <p class="text-sm text-green-700 leading-relaxed">Вашият проект вече е инженерно издържан. Имате мотор, който може да задвижи товара, и знаете точно колко време ще работи.</p>
+                    </div>
+                </div>
+            `,
+            iterative: `
+                <div class="space-y-8 chapter-content">
+                    <h2 class="text-3xl font-bold text-slate-900 border-b pb-2">Тестване и Подобрения</h2>
+                    <p class="text-slate-600">След като сглобите прототипа, трябва да направите <strong>реален тест</strong> на изчисленията.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="p-6 bg-white border border-slate-100 rounded-3xl shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Измерване на триенето</h4>
+                            <p class="text-sm text-slate-500 mb-4">Използвайте кантарче, за да дръпнете робота хоризонтално, докато тръгне. Сравнете показаната сила с вашето изчислено $F_{fr}$.</p>
+                            <div class="p-4 bg-slate-50 rounded-xl text-xs font-mono">$$\\text{Ако } F_{measured} > F_{calc} \\implies \\text{увеличете запаса!}$$</div>
+                        </div>
+                        <div class="p-6 bg-white border border-slate-100 rounded-3xl shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Спад на напрежението</h4>
+                            <p class="text-sm text-slate-500 mb-4">Когато моторите се натоварят, напрежението на батерията пада. Проверете дали драйверът не се рестартира.</p>
+                            <div class="p-4 bg-slate-50 rounded-xl text-xs font-mono">$$\\text{Решение: Използвайте дебели кабели за захранване!}$$</div>
+                        </div>
+                    </div>
+
+                    <div class="p-8 bg-slate-900 rounded-[2.5rem] text-white">
+                        <h4 class="text-xl font-bold mb-4 text-blue-400">Златен съвет за ученици:</h4>
+                        <p class="text-sm italic opacity-80 leading-relaxed italic italic">
+                            "Професионалистите не правят робота идеален от първия път. Те правят прототип, за да разберат къде изчисленията им са грешни, и след това поправят дизайна."
+                        </p>
+                    </div>
+                </div>
+            `,
+            quiz: `
+                <div class="space-y-8 chapter-content">
+                    <h2 class="text-3xl font-bold text-slate-900 border-b pb-2">Проверете своите инженерни умения</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="p-8 border border-slate-100 bg-slate-50 rounded-3xl">
+                            <p class="text-lg font-bold text-slate-800 mb-6">1. Имате робот с маса 5кг. Ако $\\mu = 0.4$, каква е минималната сила F, нужна за тръгване?</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button onclick="checkQuiz(1, 0)" class="p-4 bg-white border border-slate-200 rounded-2xl font-bold hover:border-blue-500 transition-colors">2 N</button>
+                                <button onclick="checkQuiz(1, 1)" class="p-4 bg-white border border-slate-200 rounded-2xl font-bold hover:border-blue-500 transition-colors">20 N</button>
+                                <button onclick="checkQuiz(1, 2)" class="p-4 bg-white border border-slate-200 rounded-2xl font-bold hover:border-blue-500 transition-colors">50 N</button>
+                            </div>
+                            <div id="q1-feedback" class="mt-4 hidden p-4 rounded-xl text-center font-bold"></div>
+                        </div>
+
+                        <div class="p-8 border border-slate-100 bg-slate-50 rounded-3xl">
+                            <p class="text-lg font-bold text-slate-800 mb-6">2. Имате батерия 1000mAh (1Ah) и роботът консумира 500mA (0.5A). Колко време (с 0.8 ефективност) ще работи?</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button onclick="checkQuiz(2, 0)" class="p-4 bg-white border border-slate-200 rounded-2xl font-bold hover:border-blue-500 transition-colors">1.6 часа</button>
+                                <button onclick="checkQuiz(2, 1)" class="p-4 bg-white border border-slate-200 rounded-2xl font-bold hover:border-blue-500 transition-colors">2.0 часа</button>
+                                <button onclick="checkQuiz(2, 2)" class="p-4 bg-white border border-slate-200 rounded-2xl font-bold hover:border-blue-500 transition-colors">3.2 часа</button>
+                            </div>
+                            <div id="q2-feedback" class="mt-4 hidden p-4 rounded-xl text-center font-bold"></div>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        function initNavigation() {
+            const menu = document.getElementById('nav-menu');
+            chapters.forEach((ch, index) => {
+                const btn = document.createElement('button');
+                btn.className = `sidebar-item w-full flex items-center gap-4 p-4 rounded-2xl group text-left`;
+                btn.id = `nav-${ch.id}`;
+                btn.onclick = () => loadChapter(index);
+                btn.innerHTML = `
+                    <div class="p-2 rounded-lg bg-slate-50 group-hover:bg-blue-50 transition-colors ch-icon-box">
+                        <i data-lucide="${ch.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-sm font-bold tracking-tight">${ch.title}</span>
+                `;
+                menu.appendChild(btn);
+            });
+            loadChapter(0);
+        }
+
+        function loadChapter(index) {
+            currentChapterIndex = index;
+            const ch = chapters[index];
+            
+            // Update UI State
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.ch-icon-box').classList.remove('bg-blue-500/20');
+            });
+            const activeNav = document.getElementById(`nav-${ch.id}`);
+            activeNav.classList.add('active');
+            activeNav.querySelector('.ch-icon-box').classList.add('bg-blue-500/20');
+            
+            document.getElementById('header-label').innerText = `Раздел ${index + 1}: ${ch.title}`;
+            document.getElementById('content-area').innerHTML = contentData[ch.id];
+            
+            // Update Nav Controls
+            document.getElementById('prev-btn').disabled = index === 0;
+            document.getElementById('next-btn').disabled = index === chapters.length - 1;
+            document.getElementById('page-indicator').innerText = `${index + 1} / ${chapters.length}`;
+            
+            // Re-render math and icons
+            lucide.createIcons();
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('content-area'), {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ],
+                    throwOnError : false
+                });
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigate(dir) {
+            const newIndex = currentChapterIndex + dir;
+            if (newIndex >= 0 && newIndex < chapters.length) {
+                loadChapter(newIndex);
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        }
+
+        function checkQuiz(q, a) {
+            const fb = document.getElementById(`q${q}-feedback`);
+            fb.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700');
+            
+            if (q === 1) {
+                if (a === 1) {
+                    fb.classList.add('bg-green-100', 'text-green-700');
+                    fb.innerText = "Браво! F = m * g * mu = 5 * 10 * 0.4 = 20 N.";
+                } else {
+                    fb.classList.add('bg-red-100', 'text-red-700');
+                    fb.innerText = "Помисли пак. Силата е маса * гравитация * триене.";
+                }
+            } else if (q === 2) {
+                if (a === 0) {
+                    fb.classList.add('bg-green-100', 'text-green-700');
+                    fb.innerText = "Точно така! (1Ah * 0.8) / 0.5A = 1.6 часа.";
+                } else {
+                    fb.classList.add('bg-red-100', 'text-red-700');
+                    fb.innerText = "Грешка. Раздели капацитета на консумацията и умножи по 0.8.";
+                }
+            }
+        }
+
+        window.onload = initNavigation;
+    </script>
+</body>
+</html>
